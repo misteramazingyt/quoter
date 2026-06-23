@@ -630,3 +630,30 @@ body {
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
 }
+
+/* ---- screenshot mode ---- */
+/* Nearly-invisible toggle, lower-right, that hides the chrome for clean shots. */
+.ghost-toggle {
+  position: fixed;
+  right: 10px;
+  bottom: 10px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  z-index: 60;
+  transition: background 0.15s ease;
+}
+.ghost-toggle:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+/* Hide everything except the quote (and the background in glass mode). */
+.app--bare .app__header,
+.app--bare .controls,
+.app--bare .hint,
+.app--bare .ctx-open {
+  display: none !important;
+}

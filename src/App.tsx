@@ -70,6 +70,7 @@ export function App() {
   const [showFilter, setShowFilter] = useState(false);
   const [showContext, setShowContext] = useState(false);
   const [showForm, setShowForm] = useState(false);
+  const [bare, setBare] = useState(false);
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState<Toast>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -213,7 +214,7 @@ export function App() {
   const glassMode = config.uiStyle === "glass";
 
   return (
-    <div className={`app ${glassMode ? "app--glass" : ""}`}>
+    <div className={`app ${glassMode ? "app--glass" : ""} ${bare ? "app--bare" : ""}`}>
       {glassMode && (
         <div
           className={`app-bg ${authorImage ? "" : "app-bg--empty"}`}
@@ -333,6 +334,13 @@ export function App() {
           }}
         />
       )}
+
+      <button
+        className="ghost-toggle"
+        onClick={() => setBare((v) => !v)}
+        title={bare ? "Show interface" : "Hide interface (for screenshots)"}
+        aria-label={bare ? "Show interface" : "Hide interface for screenshots"}
+      />
     </div>
   );
 }
